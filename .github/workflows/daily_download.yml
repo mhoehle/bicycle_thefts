@@ -1,9 +1,9 @@
 name: download-fahrraddiebstahl
 on:
   schedule:
-    - cron: "0 21 * * *"   # 22:00 Berlin in winter (CET = UTC+1)
-    - cron: "0 20 * * *"   # 22:00 Berlin in summer (CEST = UTC+2)
-  workflow_dispatch:        # lets you start it by hand for testing
+    - cron: "20 21 * * *"   # 22:20 Berlin in winter (CET = UTC+1)
+    - cron: "20 20 * * *"   # 22:20 Berlin in summer (CEST = UTC+2)
+  workflow_dispatch:         # lets you start it by hand for testing
 permissions:
   contents: write
 jobs:
@@ -16,8 +16,8 @@ jobs:
           # GitHub cron is always UTC: skip the trigger that is wrong for the current season
           if [ "${{ github.event_name }}" = "schedule" ]; then
             offset=$(TZ=Europe/Berlin date +%z)
-            if [ "$offset" = "+0100" ] && [ "${{ github.event.schedule }}" != "0 21 * * *" ]; then exit 0; fi
-            if [ "$offset" = "+0200" ] && [ "${{ github.event.schedule }}" != "0 20 * * *" ]; then exit 0; fi
+            if [ "$offset" = "+0100" ] && [ "${{ github.event.schedule }}" != "20 21 * * *" ]; then exit 0; fi
+            if [ "$offset" = "+0200" ] && [ "${{ github.event.schedule }}" != "20 20 * * *" ]; then exit 0; fi
           fi
 
           mkdir -p data
